@@ -1,0 +1,97 @@
+[tool.ruff]
+line-length = 119
+
+[tool.ruff.lint]
+ignore = ["C901", "E501", "E741", "F402", "F823"]
+select = ["C", "E", "F", "I", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["E402", "F401", "F403", "F811"]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+known-first-party = ["audioldm_sparke"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sparke-audioldm"
+description = "SPARKE: Scalable Prompt-Aware Diversity Guidance for AudioLDM"
+authors = [
+    {name = "SPARKE AudioLDM Contributors", email = "contact@sparkeaudioldm.dev"},
+]
+license = {text = "Apache-2.0"}
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = ["audio-generation", "text-to-audio", "diffusion", "diversity", "guidance", "audioldm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "numpy>=1.20.0",
+    "scipy>=1.7.0",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.0",
+    "transformers>=4.30.0",
+    "huggingface-hub>=0.16.0",
+    "laion-clap>=1.0.0",
+    "diffusers>=0.20.0",
+    "requests>=2.31.0",
+    "urllib3>=2.0.0,<3.0.0",
+    "chardet>=5.0.0,<6.0.0",
+    "charset_normalizer>=3.0.0,<4.0.0",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "isort>=5.0",
+    "flake8>=5.0",
+    "mypy>=1.0",
+]
+audio = [
+    "julius>=0.2.0",
+    "audioread>=3.0",
+    "pydub>=0.25.0",
+    "torchaudio>=2.0.0",
+]
+notebook = [
+    "jupyter>=1.0",
+    "ipython>=8.0",
+    "matplotlib>=3.5.0",
+    "seaborn>=0.11.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/sparke-audioldm"
+Documentation = "https://sparke-audioldm.readthedocs.io"
+Repository = "https://github.com/your-org/sparke-audioldm.git"
+Issues = "https://github.com/your-org/sparke-audioldm/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+audioldm_sparke = ["py.typed"]
